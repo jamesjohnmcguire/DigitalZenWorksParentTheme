@@ -1,13 +1,10 @@
 #!/bin/bash
+set -euo pipefail   # strict mode
 
 cd "$(dirname "${BASH_SOURCE[0]}")"
 cd ..
 
-echo Checking composer...
-composer install --prefer-dist
-composer validate --strict
-echo outdated:
-composer outdated --direct
+DevelopmentTools/Common/Commands/composerStatus.sh
 
 echo
 echo Checking code syntax...
