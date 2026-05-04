@@ -1,0 +1,29 @@
+{
+	"author": "JamesMc <jamesjohnmcguire@gmail.com>",
+	"description": "A WordPress parent theme.",
+	"license": "MIT",
+	"main": "index.php",
+	"name": "@digitalzenworks/digitalzentheme",
+	"type": "module",
+	"version": "0.1.1",
+	"keywords": [
+		"WordPress",
+		"Theme"
+	],
+	"repository": {
+		"type": "git",
+		"url": "https://gitbub.com/jamesjohnmcguire/DigitalZenWorksTheme.git"
+	},
+	"devDependencies": {
+		"@eslint/css": "^1.0.0",
+		"@eslint/js": "^10.0.1",
+		"@eslint/json": "^1.1.0",
+		"@eslint/markdown": "^8.0",
+		"esbuild": "^0.28",
+		"eslint": "^10.0.3",
+		"globals": "^17.4.0"
+	},
+	"scripts": {
+		"build": "esbuild src/*.js --bundle --minify --outfile=public/app.min.js"
+	}
+}
