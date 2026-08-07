@@ -1857,15 +1857,15 @@ if ( ! function_exists( '\DigitalZenWorksTheme\theme_customizer' ) )
 			'type'       => 'theme_mod',
 			'default'    => '',
 			'transport'  => 'refresh',
-			'capability' => 'manage_options',
-			'priority'   => 4
+			'capability' => 'manage_options'
 		];
 
 		$theme_options =
 		[
-			'section' => 'theme_options',
-			'label'   => '',
-			'type'    => 'text'
+			'section'  => 'theme_options',
+			'label'    => '',
+			'type'     => 'text',
+			'priority' => 4
 		];
 
 		$options = [ 'title' => 'Theme Options' ];
@@ -1876,8 +1876,7 @@ if ( ! function_exists( '\DigitalZenWorksTheme\theme_customizer' ) )
 			'type'       => 'theme_mod',
 			'default'    => 'Single Image only',
 			'transport'  => 'refresh',
-			'capability' => 'manage_options',
-			'priority'   => 4
+			'capability' => 'manage_options'
 		];
 
 		$wp_customize->add_setting( 'use_carousel', $options );
@@ -1901,8 +1900,6 @@ if ( ! function_exists( '\DigitalZenWorksTheme\theme_customizer' ) )
 		$options =
 		[
 			'type'       => 'theme_mod',
-			'default'    => 'Use Blog Title as Caption',
-			'transport'  => 'refresh',
 			'capability' => 'manage_options',
 			'priority'   => 4
 		];
@@ -1939,8 +1936,7 @@ if ( ! function_exists( '\DigitalZenWorksTheme\theme_customizer' ) )
 			'type'       => 'theme_mod',
 			'default'    => 'Menu Above',
 			'transport'  => 'refresh',
-			'capability' => 'manage_options',
-			'priority'   => 4
+			'capability' => 'manage_options'
 		];
 
 		$choices =
