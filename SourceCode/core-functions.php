@@ -916,46 +916,40 @@ if ( ! function_exists( '\DigitalZenWorksTheme\mailer_config' ) )
 	 */
 	function mailer_config( $mailer )
 	{
-		$hostname = gethostname();
+		$smtp_server = getenv( 'SMTP_SERVER' );
+		$smtp_protocol = getenv( 'SMTP_PROTOCOL' );
+		$smtp_port = (int)getenv( 'SMTP_PORT' );
+		$smtp_user = getenv( 'SMTP_USER' );
+		$smtp_password = getenv( 'SMTP_PASSWORD' );
 
-		if ( 'ZenwanFocus' === $hostname || 'ZenWanJedi' === $hostname ||
-			'ZenWan-Nomad' === $hostname )
+		$user_exists = ! empty( $smtp_user );
+		$password_exists = ! empty( $smtp_password );
+
+		if ( true === $user_exists && true === $password_exists )
 		{
-			$smtp_server = getenv( 'SMTP_SERVER' );
-			$smtp_protocol = getenv( 'SMTP_PROTOCOL' );
-			$smtp_port = (int)getenv( 'SMTP_PORT' );
-			$smtp_user = getenv( 'SMTP_USER' );
-			$smtp_password = getenv( 'SMTP_PASSWORD' );
+			$mailer->IsSMTP();
 
-			$user_exists = ! empty( $smtp_user );
-			$password_exists = ! empty( $smtp_password );
+			// @phpcs:disable WordPress.NamingConventions.ValidVariableName.NotSnakeCase
+			// @phpcs:disable WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase
+			$mailer->Mailer = 'smtp';
+			$mailer->SMTPAuth = true;
 
-			if ( true === $user_exists && true === $password_exists )
+			if ( false !== $smtp_server )
 			{
-				$mailer->IsSMTP();
-
-				// @phpcs:disable WordPress.NamingConventions.ValidVariableName.NotSnakeCase
-				// @phpcs:disable WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase
-				$mailer->Mailer = 'smtp';
-				$mailer->SMTPAuth = true;
-
-				if ( false !== $smtp_server )
-				{
-					$mailer->Host = $smtp_server;
-				}
-
-				if ( false !== $smtp_protocol )
-				{
-					$mailer->SMTPSecure = $smtp_protocol;
-				}
-
-				$mailer->Port = $smtp_port;
-				$mailer->CharSet  = 'utf-8';
-
-				$mailer->Username = $smtp_user;
-				$mailer->Password = $smtp_password;
-				// @phpcs:enable WordPress.NamingConventions.ValidVariableName.NotSnakeCase
+				$mailer->Host = $smtp_server;
 			}
+
+			if ( false !== $smtp_protocol )
+			{
+				$mailer->SMTPSecure = $smtp_protocol;
+			}
+
+			$mailer->Port = $smtp_port;
+			$mailer->CharSet  = 'utf-8';
+
+			$mailer->Username = $smtp_user;
+			$mailer->Password = $smtp_password;
+			// @phpcs:enable WordPress.NamingConventions.ValidVariableName.NotSnakeCase
 		}
 	}
 }
