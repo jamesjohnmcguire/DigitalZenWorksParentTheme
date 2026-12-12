@@ -1160,7 +1160,7 @@ if ( ! function_exists( '\DigitalZenWorksTheme\show_breadcrumbs' ) )
 	}
 }
 
-if ( ! function_exists( '\DigitalZenWorksTheme\comment_debug' ) )
+if ( ! function_exists( '\DigitalZenWorksTheme\show_entry_meta_section' ) )
 {
 	/**
 	 * Display the entry meta section of a post including author and date.
